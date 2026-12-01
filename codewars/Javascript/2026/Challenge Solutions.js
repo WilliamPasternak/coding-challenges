@@ -24,6 +24,70 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/01/26
+
+CHALLENGE NAME: Your order, please
+
+DESCRIPTION: Your task is to sort a given string. Each word in the string will contain a single number. 
+This number is the position the word should have in the result.
+
+Note: Numbers can be from 1 to 9. So 1 will be the first word (not 0).
+
+If the input string is empty, return an empty string. The words in the input String will only contain valid consecutive numbers.
+
+NOTES:
+- String will contain words that contain a number in them. 
+- Use that number as the place / order of the word in the returned string
+- Can i just pass through and look for order of numbers?
+- then just place the words in the correct order
+
+QUESTIONS:
+- Am I to assume there will be no skipped numbers?
+
+PARAMETERS AND RETURN:
+- Parameters: String (words)
+- Return: String in the correct order outlined by challenge description.
+
+EXAMPLES:
+- order("is2 Thi1s T4est 3a"), "Thi1s is2 3a T4est"
+- order("4of Fo1r pe6ople g3ood th5e the2"), "Fo1r the2 g3ood 4of th5e pe6ople"
+- order(""), ""
+
+
+SOLUTION:
+
+function order(words){
+  // return if input empty
+  if (words.length === 0){
+    return ""
+  }
+  
+  const splitWords = words.split(' ')
+  const orderedWords = []
+  
+  // Determine order numbers appear in string
+  const numOrder = [] 
+  for (let i = 0; i < words.length; i++){
+    const currentNumber = Number(words[i])
+  // Push numbers only
+    if (currentNumber >= 1 && currentNumber <= 9 ){
+      numOrder.push(currentNumber)
+    }
+  }
+
+  // Assign words to proper index
+  for (let i = 0; i < numOrder.length; i++){
+    const correctIndex = numOrder[i] - 1
+    orderedWords[correctIndex] = splitWords[i]
+  }
+
+  return orderedWords.join(" ")
+}
+
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 11/25/26
 
 CHALLENGE NAME: Unique In Order
