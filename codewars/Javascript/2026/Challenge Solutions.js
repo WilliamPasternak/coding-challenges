@@ -24,6 +24,31 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/02/26
+
+CHALLENGE NAME: Find Screen Size
+
+DESCRIPTION: Cheesy Cheeseman just got a new monitor! He is happy with it, but he just discovered that his old desktop wallpaper no longer fits. He wants to find a new wallpaper, but does not know which size wallpaper he should be looking for, and alas, he just threw out the new monitor's box. Luckily he remembers the width and the aspect ratio of the monitor from when Bob Mortimer sold it to him. Can you help Cheesy out?
+
+NOTES:
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: Integer (width) , String (ratio) as "WIDTH:HEIGHT"
+- Return:  String "Screen Dimensions" as WidthXHeight
+
+EXAMPLES:
+- findScreenHeight(1024,"4:3"), "1024x768"
+- findScreenHeight(1280,"16:9"), "1280x720"
+- findScreenHeight(3840,"32:9"), "3840x1080"
+
+
+SOLUTION:
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/01/26
 
 CHALLENGE NAME: Your order, please
