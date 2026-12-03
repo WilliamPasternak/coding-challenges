@@ -24,6 +24,70 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/03/26
+
+CHALLENGE NAME: Find the unique number
+
+DESCRIPTION: There is an array with some numbers. All numbers are equal except for one. Try to find it! It’s guaranteed that array contains at least 3 numbers.
+
+NOTES: 
+- can i just have 3 pointers, and move forward the furthest right? 
+- my thoughts are rather than counting everything and comparing. 
+- Just find the first time a number doesn't match.
+- Better solution is just finding the common number, and returning non-matching number once found
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: Array (arr)
+- Return: Integer (uniqueNumber)
+
+EXAMPLES:
+             
+- findUniq([ 1, 1, 1, 2, 1, 1 ]), 2
+- findUniq([ 0, 0, 0.55, 0, 0 ]), 0.55
+
+
+SOLUTION:
+// Just find  the common number, iterate through original array and return number that doesn't match
+function findUniq(arr){
+  const commonNum = arr[0] === arr[1] ? arr[0] : arr[2]
+  for (let i = 0; i < arr.length; i++){
+    if (arr[i] !== commonNum ){
+      return arr[i]
+    }
+  }
+}
+
+ALTERNATIVE/S:
+// Explicitly compare
+function findUniq(arr){
+  // creater LCR pointers
+  let left = 0
+  let center = 1
+  let right = 2
+ 
+  while (right < arr.length){
+    //  Left & Center match, Different number seen (on Right)
+    if (arr[left] === arr[center] && arr[left] !== arr[right]){
+      return arr[right]
+    }
+    //  Center & Right match, Different number seen (on Left),
+    else if (arr[left] !== arr[center] && arr[center] === arr[right]){
+      return arr[left]
+    }
+    // Left & Right match, Different number seen (in Center)
+    else if (arr[left] !== arr[center] && arr[right] !== arr[center]){
+      return arr[center]
+    }
+    // All 3 Equal, move forward right pointer
+     else {  
+      right++
+    }
+  }
+}
+
+
+----------------------------------------------------------------------
 DATE: 12/02/26
 
 CHALLENGE NAME: Find Screen Size
