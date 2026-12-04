@@ -24,6 +24,45 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/04/26
+
+CHALLENGE NAME: Tribonacci Sequence
+
+DESCRIPTION: Create a fibonacci function that given a signature array/list, returns the first n elements - signature included 
+of the so seeded sequence. Signature will always contain 3 numbers; n will always be a non-negative number; 
+if n == 0, then return an empty array and be ready for anything else which is not clearly specified ;)
+
+NOTES:
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: Array (signature)
+- Return: Array with first n numbers of "tribonacci" sequence
+
+EXAMPLES:
+- tribonacci([1,1,1], 10) // First example signature
+- tribonacci([0,0,1], 10) // Different starting signature
+- tribonacci([0,1,1], 10) // Another starting signature
+- tribonacci([1,1,1], 0)  // Zero-length output
+- tribonacci([1,1,1], 1)  // Output shorter than signature
+- tribonacci([1,1,1], 3)  // Output exactly signature length
+- tribonacci([1,1,1], 4)  // Generate exactly one new element
+
+
+SOLUTION:
+
+function tribonacci(signature,n){
+  const sequence = [...signature]
+  for(let i = 3; i < n ; i++){
+    sequence.push((sequence[i-3] + sequence[i-2] + sequence[i-1]))
+  }
+  return sequence.slice(0,n)
+  }
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/03/26
 
 CHALLENGE NAME: Find the unique number
