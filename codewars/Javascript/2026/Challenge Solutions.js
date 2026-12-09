@@ -24,6 +24,53 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/08/26
+
+CHALLENGE NAME: Break camelCase
+
+DESCRIPTION: Complete the solution so that the function will break up camel casing, using a space between words.
+
+NOTES: Check casing of first character, establish case, Iterate through each character in string, 
+once a character is a different case, push a space and then that char to an array, return joined array
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: [Input name and type]
+- Return: [Expected output and type]
+
+EXAMPLES:
+- breakCamelCase("camelCasing"),"camel Casing" // camel case exists
+- breakCamelCase("identifier"),"identifier" // no came case exists
+- breakCamelCase(""),"" // no text exists
+
+SOLUTION:
+
+function breakCamelCase(str){
+  // Empty input
+  if(str.length === 0) {
+    return ""
+  }
+
+  const characters = []
+  
+  for (let i = 0; i < str.length; i++){
+    const currChar = str[i]
+    const charIsLowerCase = currChar === currChar.toLowerCase() // True-False
+    if (charIsLowerCase){
+      characters.push(currChar)
+    } else {
+      characters.push(" ")
+      characters.push(currChar)
+    }
+  }
+  return characters.join("")
+}
+
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/04/26
 
 CHALLENGE NAME: Tribonacci Sequence
