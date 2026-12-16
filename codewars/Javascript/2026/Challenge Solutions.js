@@ -24,6 +24,38 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/16/26
+
+CHALLENGE NAME: Count the number of JavaScript developers coming from Europe
+
+DESCRIPTION: You will be given an array of objects (hashes in ruby) representing data about developers who have signed up to attend the coding meetup that you are organising for the first time.
+
+Your task is to return the number of JavaScript developers coming from Europe.
+
+NOTES: 
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: Array of Objects (list)
+- Return: Integer - count of JavaScript developers from Europe
+
+SOLUTION:
+function countDevelopers(list) {
+  let validDeveloperCount = 0
+  for(let i = 0; i < list.length; i++){
+    const currDeveloper = list[i]    
+    if(currDeveloper.continent === 'Europe' && currDeveloper.language === 'JavaScript'){
+      validDeveloperCount++
+    }
+  }
+  return validDeveloperCount
+}
+
+ALTERNATIVE/S:
+- Use a built in filter or reduce method for readability
+
+----------------------------------------------------------------------
 DATE: 12/08/26
 
 CHALLENGE NAME: Break camelCase
