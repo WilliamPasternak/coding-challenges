@@ -24,6 +24,39 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/17/26
+
+CHALLENGE NAME: Digits explosion
+
+DESCRIPTION: Given a string made of digits [0-9], return a string where each digit is repeated a number of times equals to its value.
+
+NOTES:
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: [Input name and type]
+- Return: [Expected output and type]
+
+EXAMPLES:
+explode("312"),"333122"
+explode("102269"),"12222666666999999999"
+
+SOLUTION:
+function explode(s) {
+  const nums = []
+  for (let i = 0; i < s.length; i++){
+    const currNum = s[i]
+    for (let j = currNum; j > 0; j--){
+      nums.push(currNum)
+    }
+  }
+  return nums.join("")
+}
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/16/26
 
 CHALLENGE NAME: Count the number of JavaScript developers coming from Europe
