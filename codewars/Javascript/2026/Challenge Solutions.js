@@ -24,6 +24,42 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/18/26
+
+CHALLENGE NAME: Find Count of Most Frequent Item in an Array
+
+DESCRIPTION: Complete the function to find the count of the most frequent item of an array. You can assume that input is an array of integers. For an empty array return 0
+
+NOTES:
+
+QUESTIONS:
+- What happens if no duplicates?
+
+PARAMETERS AND RETURN:
+- Parameters: Array - (collection)
+- Return: Integer -  Number of occurrences of the most common number in array
+
+EXAMPLES:
+- collection([3, -1, -1, -1, 2, 3, -1, 3, -1, 2, 4, 9, 3]), 5
+- collection([]), 0
+
+SOLUTION:
+function mostFrequentItemCount(collection) {
+  const counts = {}
+  let maxCount = 0
+
+  for (const item of collection) {
+    counts[item] = (counts[item] ?? 0) + 1
+    maxCount = Math.max(maxCount, counts[item])
+  }
+
+  return maxCount
+}
+
+ALTERNATIVE/S:
+- Build object with count, iterate and check occurances compared against max seen
+
+----------------------------------------------------------------------
 DATE: 12/17/26
 
 CHALLENGE NAME: Digits explosion
