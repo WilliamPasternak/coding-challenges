@@ -24,6 +24,45 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/23/26
+
+CHALLENGE NAME: Vowel One
+
+DESCRIPTION: Write a function that takes a string and outputs a strings of 1's and 0's where vowels become 1's and non-vowels become 0's.
+
+All non-vowels including non alpha characters (spaces,commas etc.) should be included.
+
+NOTES:
+
+QUESTIONS:
+- I'm assuming AEIOU only are vowels. 
+- Casing of input string?
+
+PARAMETERS AND RETURN:
+- Parameters: String - text that needs to be encoded
+- Return: String - encoded to challenge standards
+
+EXAMPLES:
+- vowelOne( "abceios" ), "1001110"
+- vowelOne( "aeiou, abc" ), "1111100100"
+
+SOLUTION: 
+function vowelOne(s){
+  const chars = s.toLowerCase().split('')
+  for(let i = 0; i < chars.length; i++){
+    const currChar = chars[i]
+    if (currChar === 'a' || currChar === 'e' || currChar === 'i' || currChar === 'o' || currChar === 'u'){
+      chars[i] = 1
+    } else {
+      chars[i] = 0
+    }
+  }
+return chars.join("")
+}
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/22/26
 
 CHALLENGE NAME: The Sticky Boba Straw
