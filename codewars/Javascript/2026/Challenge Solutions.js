@@ -24,6 +24,49 @@ SOLUTION:
 ALTERNATIVE/S:
 
 ----------------------------------------------------------------------
+DATE: 12/24/26
+
+CHALLENGE NAME: Sum of Odd Cubed Numbers
+
+DESCRIPTION: Find the sum of the odd numbers within an array, after cubing the initial integers. 
+The function should return undefined if any of the values aren't numbers.
+
+NOTES:
+
+QUESTIONS:
+
+PARAMETERS AND RETURN:
+- Parameters: Array (arr) of integers
+- Return: Undefined or Integer sum of odd numbers in array
+
+EXAMPLES:
+- cubeOdd([1, 2, 3, 4]), 28
+- cubeOdd([-3,-2,2,3]), 0
+- cubeOdd(["a",12,9,"z",42]), undefined
+
+
+SOLUTION:
+
+function cubeOdd(arr) {
+  let total = 0
+
+  for (const value of arr) {
+    if (typeof value !== 'number') {
+      return undefined
+    }
+
+    if (value % 2 !== 0) {
+      total += value ** 3
+    }
+  }
+
+  return total
+}
+
+
+ALTERNATIVE/S:
+
+----------------------------------------------------------------------
 DATE: 12/23/26
 
 CHALLENGE NAME: Vowel One
